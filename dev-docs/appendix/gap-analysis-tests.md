@@ -24,7 +24,7 @@ Status values: ported, partial, legacy-only (see [status vocabulary](gap-analysi
 | `Data/Hooks/DefaultDbHookHandlerTests.cs` (2), `FakeHooks.cs`, `HookedEntityMock.cs` | `Data/Hooks/*` | ported | same three files |
 | `Domain/Blogs/BlogPostTests.cs` (1: `Can_parse_tags`) | `Domain/BlogPostTests.cs` (1, ignored) | stub | `StubBlogPost` in `Test.Common/Stubs/LegacyStubs.cs`; `[Ignore("Restored in milestone 5: ...")]`. No `BlogPost` entity in Smartstore; the milestone 5 feature parity audit decides between port and drop |
 | `Domain/Common/AddressTests.cs` (1) | `Domain/AddressTests.cs` (1) | ported | |
-| `Domain/Configuration/SettingTestFixture.cs` (1: `Can_create_setting`) | none | legacy-only | adapt: `SettingFactory` exists in `Smartstore.Core/Platform/Configuration` |
+| `Domain/Configuration/SettingTestFixture.cs` (1: `Can_create_setting`) | `Platform/Configuration/SettingTests.cs` | ported | adapted to the `Setting` entity (no name/value constructor; object initializer) |
 | `Domain/Customers/CustomerTests.cs` (5) | `Domain/CustomerTests.cs` (5) | ported | |
 | `Domain/Directory/CurrencyTests.cs` (25 cases) | `Domain/CurrencyTests.cs` (28 cases) | ported | uses `RoundingHelper` |
 | `Domain/EntityEqualityTests.cs` (8) | `Domain/EntityEqualityTests.cs` (8) | ported | |
@@ -46,7 +46,7 @@ Status values: ported, partial, legacy-only (see [status vocabulary](gap-analysi
 | `WebHelperTests.cs` (9) | `_WebHelperTests.cs` | legacy-only | adapt: the Smartstore file is entirely commented out (`// TODO: (core) Move this to another test project`); needs `HttpContext`-based rewrite |
 | `WildcardTests.cs` (3) | `WildcardTests.cs` (7) | ported | |
 
-Legacy-only files for `SmartStore.Core.Tests` (no Smartstore counterpart at all): `SettingTestFixture` and `WebHelperTests` (commented out). Present but ignored (stub, restored later): `BlogPostTests`, `SingletonTests`, the `IsNullOrDefault` test and three `FastPropertyTests` cases. Ported or already covered by existing tests: `TreeNodeTests`, `ConversionTests`, `EntityEqualityTests`, `FilterTests`, `GiftCardTests`, `RecurringPaymentTests`, `AutofacTests`.
+Legacy-only files for `SmartStore.Core.Tests` (no Smartstore counterpart at all): `WebHelperTests` (commented out). Present but ignored (stub, restored later): `BlogPostTests`, `SingletonTests`, the `IsNullOrDefault` test and three `FastPropertyTests` cases. Ported or already covered by existing tests: `SettingTestFixture`, `TreeNodeTests`, `ConversionTests`, `EntityEqualityTests`, `FilterTests`, `GiftCardTests`, `RecurringPaymentTests`, `AutofacTests`.
 
 ## SmartStore.Tests (shared helpers) to Smartstore.Test.Common
 
@@ -168,7 +168,7 @@ No legacy equivalent. `tools/Smartstore.Packager.Tests` (`CommandLineParserTests
 
 ## Port backlog (Core/Services tests whose production code exists)
 
-Candidates for later milestones (`TreeNodeTests`, `RecurringPaymentTests` and `AutofacTests` are done; `FastPropertyTests` single-property cases and `IsNullOrDefault` are ignored stubs restored in milestone 2): `SettingTestFixture`/`ConfigurationProviderTests`, `LanguageServiceTests`, `CustomerActivityServiceTests`, `NewsLetterSubscriptionServiceTests`, `CheckoutAttributeParserAndFormatterTests`, `SyncMappingServiceTests`, `LiquidTemplateTests`, and the missing cases of `DataReaderTests`, `CurrencyServiceTests`, `EncryptorTests`.
+Candidates for later milestones (`TreeNodeTests`, `RecurringPaymentTests` and `AutofacTests` are done; `FastPropertyTests` single-property cases and `IsNullOrDefault` are ignored stubs restored in milestone 2): `ConfigurationProviderTests`, `LanguageServiceTests`, `CustomerActivityServiceTests`, `NewsLetterSubscriptionServiceTests`, `CheckoutAttributeParserAndFormatterTests`, `SyncMappingServiceTests`, `LiquidTemplateTests`, and the missing cases of `DataReaderTests`, `CurrencyServiceTests`, `EncryptorTests`.
 
 Larger adapt backlog (needs a design decision per group): Web MVC validators (about 120 tests), routes, `WebApiTests`, authorization attribute tests, `WebHelperTests`, and EF persistence tests.
 
