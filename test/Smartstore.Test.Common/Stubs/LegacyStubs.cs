@@ -15,14 +15,16 @@ namespace Smartstore.Test.Common.Stubs;
 /// </summary>
 public static class StubSingleton<T> where T : class
 {
+    private const string NotPortedMessage = "Singleton<T> is not ported.";
+
     public static T Instance
     {
-        get => throw new NotImplementedException("Singleton<T> is not ported.");
-        set => throw new NotImplementedException("Singleton<T> is not ported.");
+        get => throw new NotImplementedException(NotPortedMessage);
+        set => throw new NotImplementedException(NotPortedMessage);
     }
 
     public static IDictionary<Type, object> AllSingletons
-        => throw new NotImplementedException("Singleton<T> is not ported.");
+        => throw new NotImplementedException(NotPortedMessage);
 }
 
 /// <summary>
@@ -62,7 +64,7 @@ public static class StubExtensions
     /// <summary>
     /// Legacy <c>MiscExtensions.IsNullOrDefault&lt;T&gt;(this T?)</c>.
     /// </summary>
-    public static bool StubIsNullOrDefault<T>(this T? value) where T : struct
+    public static bool IsNullOrDefault<T>(this T? value) where T : struct
         => throw new NotImplementedException("IsNullOrDefault is not ported.");
 }
 

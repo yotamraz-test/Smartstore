@@ -55,8 +55,7 @@ public class FastPropertyTests
         fastProp.Property.Name.ShouldEqual("Name");
 
         // from cache
-        var fastProp2 = StubFastProperty.GetProperty<Product>(x => x.Name);
-        Assert.That(fastProp2, Is.SameAs(fastProp));
+        AssertCachedByLambda(fastProp);
     }
 
     [Test]
@@ -70,8 +69,7 @@ public class FastPropertyTests
         fastProp.Property.Name.ShouldEqual("Name");
 
         // from cache
-        var fastProp2 = StubFastProperty.GetProperty<Product>(x => x.Name);
-        Assert.That(fastProp2, Is.SameAs(fastProp));
+        AssertCachedByLambda(fastProp);
         Assert.That(fastProp.Property, Is.SameAs(pi));
     }
 
@@ -84,10 +82,15 @@ public class FastPropertyTests
         fastProp.Property.Name.ShouldEqual("Name");
 
         // from cache
-        var fastProp2 = StubFastProperty.GetProperty<Product>(x => x.Name);
-        Assert.That(fastProp2, Is.SameAs(fastProp));
+        AssertCachedByLambda(fastProp);
 
         var product = new Product { Name = "MyName" };
         fastProp.GetValue(product).ShouldEqual("MyName");
+    }
+
+    private static void AssertCachedByLambda(FastProperty fastProp)
+    {
+        var fastProp2 = StubFastProperty.GetProperty<Product>(x => x.Name);
+        Assert.That(fastProp2, Is.SameAs(fastProp));
     }
 }
