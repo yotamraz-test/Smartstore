@@ -9,7 +9,7 @@ This page is the authoritative, project-level list of what exists in the legacy 
 Related pages:
 
 * [Gap analysis: test projects](gap-analysis-tests.md) (per test file and class)
-* [License compatibility](license-compatibility.md)
+* [License compatibility](license-compatibility.md): Smartstore `LICENSE` is AGPLv3, SmartStoreNET is GPLv3; the combination is permitted (the combined work is AGPLv3)
 * [Test stubbing convention](test-stubbing-convention.md)
 * [Build and test lifecycle](build-lifecycle.md)
 
@@ -72,7 +72,7 @@ Detailed per-file matrices are in [Gap analysis: test projects](gap-analysis-tes
 
 | SmartStoreNET test project | Smartstore counterpart | Status |
 | --- | --- | --- |
-| `SmartStore.Core.Tests` (29 cs) | `test/Smartstore.Tests` (35 cs) | partial: 10 of 29 files have no counterpart |
+| `SmartStore.Core.Tests` (29 cs) | `test/Smartstore.Tests` (35 cs) | partial: 2 of 29 files have no counterpart (`SettingTestFixture`, `WebHelperTests`); 4 more exist as ignored stubs (see test gap page) |
 | `SmartStore.Tests` (shared helpers, 9 cs) | `test/Smartstore.Test.Common` (5 cs) | partial: 4 helpers superseded, 5 ported |
 | `SmartStore.Services.Tests` (44 cs) | `test/Smartstore.Core.Tests` (68 cs) | partial: about half ported, rest to port or adapt |
 | `SmartStore.Web.MVC.Tests` (31 cs) | `test/Smartstore.Web.Tests` (17 cs) | partial: only `FormValueRequired` ported |
@@ -91,7 +91,7 @@ Verified by searching `src/` for entity classes, controllers and folders.
 6. SQL Server Compact (`SqlCeDataProvider`).
 7. Legacy classic PayPal providers (Direct, Express, Plus, Instalments) and the SOAP `Web References`.
 8. `SmartStore.VS.Extensions` Visual Studio extension.
-9. Legacy `Singleton<T>`/`SingletonDictionary<,>`/`SingletonList<>` helpers and `FakeHttpContext`-style fakes (superseded by DI and ASP.NET Core test primitives; no direct counterpart).
+9. Legacy `Singleton<T>`/`SingletonDictionary<,>`/`SingletonList<>` helpers and `FakeHttpContext`-style fakes (superseded by DI and ASP.NET Core test primitives; no direct counterpart). The ignored `SingletonTests` are a candidate to drop.
 
 Features that exist in Smartstore but whose legacy tests are missing (port candidates for milestones 2 to 5) are listed in the test gap page.
 

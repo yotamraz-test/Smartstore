@@ -13,30 +13,30 @@ Status values: ported, partial, legacy-only (see [status vocabulary](gap-analysi
 * **port**: production code exists in Smartstore, the test is simply missing. Port it.
 * **adapt**: the test needs a redesign (EF6 to EF Core, MVC5 to ASP.NET Core, Autofac to the built-in container).
 * **drop**: the feature itself is gone; no test is needed unless the feature returns.
-* **stub**: depends on a not-yet-ported dependency; add a stub plus an `[Ignore("Restored in milestone N: ...")]` test per the [stubbing convention](test-stubbing-convention.md).
+* **stub**: depends on a not-yet-ported dependency (the test exists but is ignored); add a stub plus an `[Ignore("Restored in milestone N: ...")]` test per the [stubbing convention](test-stubbing-convention.md).
 
 ## SmartStore.Core.Tests to Smartstore.Tests
 
 | Legacy file (tests) | Smartstore counterpart | Status | Disposition / evidence |
 | --- | --- | --- | --- |
-| `Collections/TreeNodeTests.cs` (1: `Can_Deserialize_TreeNode`) | none (only `Json/TreeNodeJsonConverterTests.cs`, 20 tests) | legacy-only | port: `Smartstore/Collections/TreeNode.cs` exists |
+| `Collections/TreeNodeTests.cs` (1: `Can_Deserialize_TreeNode`) | `Json/TreeNodeJsonConverterTests.cs` (14 tests, `Can_deserialize_*`) | ported | already covered by existing Smartstore tests; nothing to port |
 | `ConversionTests.cs` (8) | `ComponentModel/ConversionTests.cs` (8) | ported | same count |
 | `Data/Hooks/DefaultDbHookHandlerTests.cs` (2), `FakeHooks.cs`, `HookedEntityMock.cs` | `Data/Hooks/*` | ported | same three files |
-| `Domain/Blogs/BlogPostTests.cs` (1: `Can_parse_tags`) | none | legacy-only | drop: no `BlogPost` entity in Smartstore |
+| `Domain/Blogs/BlogPostTests.cs` (1: `Can_parse_tags`) | `Domain/BlogPostTests.cs` (1, ignored) | stub | `StubBlogPost` in `Test.Common/Stubs/LegacyStubs.cs`; `[Ignore("Restored in milestone 5: ...")]`. No `BlogPost` entity in Smartstore; the milestone 5 feature parity audit decides between port and drop |
 | `Domain/Common/AddressTests.cs` (1) | `Domain/AddressTests.cs` (1) | ported | |
 | `Domain/Configuration/SettingTestFixture.cs` (1: `Can_create_setting`) | none | legacy-only | adapt: `SettingFactory` exists in `Smartstore.Core/Platform/Configuration` |
 | `Domain/Customers/CustomerTests.cs` (5) | `Domain/CustomerTests.cs` (5) | ported | |
 | `Domain/Directory/CurrencyTests.cs` (25 cases) | `Domain/CurrencyTests.cs` (28 cases) | ported | uses `RoundingHelper` |
 | `Domain/EntityEqualityTests.cs` (8) | `Domain/EntityEqualityTests.cs` (8) | ported | |
 | `Domain/Orders/GiftCardTests.cs` (2) | `Core.Tests/Checkout/GiftCards/GiftCardTests.cs` (2) | ported | async versions |
-| `Domain/Orders/RecurringPaymentTests.cs` (6: next payment date by days/weeks/months/years, inactive, remaining cycles) | none | legacy-only | port: `Smartstore.Core/Checkout/Payment/Domain/RecurringPayment.cs` exists |
+| `Domain/Orders/RecurringPaymentTests.cs` (6: next payment date by days/weeks/months/years, inactive, remaining cycles) | `Core.Tests/Checkout/Payment/RecurringPaymentTests.cs` (6) | ported | runs against `Smartstore.Core/Checkout/Payment/Domain/RecurringPayment.cs` via the payment service |
 | `Domain/Stores/StoreExtensionsTests.cs` (2) | `Domain/StoreExtensionsTests.cs` (3) | ported | |
-| `ExtensionsTests.cs` (2: `Can_check_IsNullOrDefault`, `Can_Strip_Html`) | `Extensions/StringExtensionsTests.cs` (`Strip_Html` covered) | partial | port `IsNullOrDefault` only (no counterpart test found) |
+| `ExtensionsTests.cs` (2: `Can_check_IsNullOrDefault`, `Can_Strip_Html`) | `Extensions/StringExtensionsTests.cs` (`Can_Strip_Html`), `Extensions/MiscExtensionsTests.cs` (`Can_check_IsNullOrDefault`, ignored) | partial | `IsNullOrDefault` is a stub (`StubIsNullOrDefault`), `[Ignore("Restored in milestone 2: ...")]` until the extension is ported |
 | `Fakes/FakeTypeFinder.cs` | `Engine/TypeScannerTests.cs` / `TypeScannerBase.cs` | partial | superseded by `ITypeScanner` |
-| `FastPropertyTests.cs` (3: by lambda, by PropertyInfo, by name) | none | legacy-only | port: `Smartstore/ComponentModel/FastProperty.cs` exists |
+| `FastPropertyTests.cs` (3: by lambda, by PropertyInfo, by name) | `ComponentModel/FastPropertyTests.cs` (6: 3 passing, 3 ignored) | partial | the three legacy tests are ported but ignored (`StubFastProperty`, `[Ignore("Restored in milestone 2: ...")]`) because Smartstore has no single-property `GetProperty` overloads; the 3 passing tests are new (cache by name, matching `PropertyInfo`, get/set) |
 | `FileSystemStorageProviderTests.cs` (11) | `FileSystemStorageProviderTests.cs` (11) | ported | |
-| `Infrastructure/DependencyManagement/AutofacTests.cs` (1) | none | legacy-only | adapt: scope-collection behaviour of Autofac; keep if Autofac remains the container |
-| `Infrastructure/SingletonTests.cs` (6) | none | legacy-only | drop: `Singleton<T>` helpers do not exist in Smartstore |
+| `Infrastructure/DependencyManagement/AutofacTests.cs` (1) | `AutofacTests.cs` (1) | ported | Autofac remains the container |
+| `Infrastructure/SingletonTests.cs` (6) | `SingletonTests.cs` (6, all ignored) | stub | `StubSingleton*` stubs; `[Ignore("Restored in milestone 2: ...")]`. `Singleton<T>`, `SingletonList<T>` and `SingletonDictionary` are replaced by dependency injection in Smartstore, so these tests are a candidate to drop (decide in milestone 2) |
 | `Infrastructure/TypeFinderTests.cs` (1 benchmark) | `Engine/TypeScannerTests.cs` (1) | ported | |
 | `MiniMapperTest.cs` (3) | `MiniMapperTest.cs` (3) | ported | |
 | `PerformanceTests.cs` | `PerformanceTests.cs` | ported | |
@@ -46,7 +46,7 @@ Status values: ported, partial, legacy-only (see [status vocabulary](gap-analysi
 | `WebHelperTests.cs` (9) | `_WebHelperTests.cs` | legacy-only | adapt: the Smartstore file is entirely commented out (`// TODO: (core) Move this to another test project`); needs `HttpContext`-based rewrite |
 | `WildcardTests.cs` (3) | `WildcardTests.cs` (7) | ported | |
 
-Legacy-only files for `SmartStore.Core.Tests`: `TreeNodeTests`, `BlogPostTests`, `SettingTestFixture`, `RecurringPaymentTests`, `FastPropertyTests`, `AutofacTests`, `SingletonTests`, `WebHelperTests` (commented out), and the `IsNullOrDefault` test in `ExtensionsTests`.
+Legacy-only files for `SmartStore.Core.Tests` (no Smartstore counterpart at all): `SettingTestFixture` and `WebHelperTests` (commented out). Present but ignored (stub, restored later): `BlogPostTests`, `SingletonTests`, the `IsNullOrDefault` test and three `FastPropertyTests` cases. Ported or already covered by existing tests: `TreeNodeTests`, `ConversionTests`, `EntityEqualityTests`, `FilterTests`, `GiftCardTests`, `RecurringPaymentTests`, `AutofacTests`.
 
 ## SmartStore.Tests (shared helpers) to Smartstore.Test.Common
 
@@ -168,6 +168,15 @@ No legacy equivalent. `tools/Smartstore.Packager.Tests` (`CommandLineParserTests
 
 ## Port backlog (Core/Services tests whose production code exists)
 
-Candidates for milestone 1 and later: `TreeNodeTests`, `FastPropertyTests`, `ExtensionsTests.Can_check_IsNullOrDefault`, `RecurringPaymentTests`, `SettingTestFixture`/`ConfigurationProviderTests`, `LanguageServiceTests`, `CustomerActivityServiceTests`, `NewsLetterSubscriptionServiceTests`, `CheckoutAttributeParserAndFormatterTests`, `SyncMappingServiceTests`, `LiquidTemplateTests`, and the missing cases of `DataReaderTests`, `CurrencyServiceTests`, `EncryptorTests`.
+Candidates for later milestones (`TreeNodeTests`, `RecurringPaymentTests` and `AutofacTests` are done; `FastPropertyTests` single-property cases and `IsNullOrDefault` are ignored stubs restored in milestone 2): `SettingTestFixture`/`ConfigurationProviderTests`, `LanguageServiceTests`, `CustomerActivityServiceTests`, `NewsLetterSubscriptionServiceTests`, `CheckoutAttributeParserAndFormatterTests`, `SyncMappingServiceTests`, `LiquidTemplateTests`, and the missing cases of `DataReaderTests`, `CurrencyServiceTests`, `EncryptorTests`.
 
 Larger adapt backlog (needs a design decision per group): Web MVC validators (about 120 tests), routes, `WebApiTests`, authorization attribute tests, `WebHelperTests`, and EF persistence tests.
+
+## Milestone numbers in `[Ignore]` markers
+
+The numbers follow the milestone plan (foundation = 1; 2 Services/Data tests; 3 Web tests; 4 Tools/VS extension; 5 plugin/feature parity audit). Current markers (`grep -rn "Restored in milestone" test tools --include=*.cs`):
+
+| Marker | Tests | Reason |
+| --- | --- | --- |
+| milestone 2 | `SingletonTests` (6), `FastPropertyTests` (3), `MiscExtensionsTests` (1) | core/services APIs; `Singleton<T>` is replaced by DI, so its tests are a candidate to drop |
+| milestone 5 | `BlogPostTests` (1) | blog is a feature-parity question, not a Services/Data or Web test concern |

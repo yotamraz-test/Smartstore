@@ -13,14 +13,14 @@ Every milestone must leave the solution building and the tests green. When a por
 
    ```csharp
    [Test]
-   [Ignore("Restored in milestone 3: needs the ported ForumService")]
-   public void Can_subscribe_to_forum_topic()
+   [Ignore("Restored in milestone 5: needs the ported Blog feature")]
+   public void Can_parse_tags()
    {
        // original assertions stay intact
    }
    ```
 
-3. The ignore text always starts with `Restored in milestone N:` followed by the reason. `N` is the number of the milestone that restores the dependency, so that a search for `Restored in milestone` yields the work list for that milestone.
+3. The ignore text always starts with `Restored in milestone N:` followed by the reason. `N` is the number of the milestone that restores the dependency, so that a search for `Restored in milestone` yields the work list for that milestone. Numbers follow the milestone plan: 2 Services/Data tests, 3 Web tests, 4 Tools/VS extension, 5 plugin/feature parity audit.
 4. The restoring milestone replaces the stub with the real dependency, deletes the `[Ignore]` attribute and keeps the assertions unchanged.
 
 ## Forbidden
@@ -37,3 +37,7 @@ grep -rn "Restored in milestone" test tools --include=*.cs
 ```
 
 Ignored tests are reported by NUnit as skipped, so they show up in the test summary (see [build lifecycle](build-lifecycle.md)). The foundation baseline already contains two skipped tests (one test project reports "104 (2 skipped)"); they are not part of this convention.
+
+## Current stubs
+
+`test/Smartstore.Test.Common/Stubs/LegacyStubs.cs` holds the stubs for `Singleton<T>`, `SingletonList<T>`, `SingletonDictionary`, `BlogPost`, `IsNullOrDefault` and the single-property `FastProperty.GetProperty` overloads. `Singleton<T>` and its siblings are replaced by dependency injection in Smartstore; their ignored tests (`SingletonTests`) are a candidate to drop rather than restore.

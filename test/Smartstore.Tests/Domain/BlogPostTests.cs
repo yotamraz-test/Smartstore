@@ -8,7 +8,7 @@ namespace Smartstore.Tests.Domain;
 public class BlogPostTests
 {
     [Test]
-    [Ignore("Restored in milestone 3: Blog domain (BlogPost entity and ParseTags extension)")]
+    [Ignore("Restored in milestone 5: Blog domain (BlogPost entity and ParseTags extension)")]
     public void Can_parse_tags()
     {
         var blogPost = new StubBlogPost
