@@ -121,3 +121,8 @@
 * [Coding standards](readme/coding-standards.md)
 * [Cheat Sheet](appendix/cheat-sheet.md)
 * [Changelog](appendix/changelog.md)
+* [Gap analysis](appendix/gap-analysis.md)
+  * [Gap analysis: test projects](appendix/gap-analysis-tests.md)
+  * [License compatibility](appendix/license-compatibility.md)
+  * [Test stubbing convention](appendix/test-stubbing-convention.md)
+  * [Build and test lifecycle](appendix/build-lifecycle.md)
