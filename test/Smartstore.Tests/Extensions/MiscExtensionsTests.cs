@@ -12,12 +12,12 @@ public class MiscExtensionsTests
     public void Can_check_IsNullOrDefault()
     {
         int? x1 = null;
-        x1.StubIsNullOrDefault().ShouldBeTrue();
+        x1.IsNullOrDefault().ShouldBeTrue();
 
         int? x2 = 0;
-        x2.StubIsNullOrDefault().ShouldBeTrue();
+        x2.IsNullOrDefault().ShouldBeTrue();
 
         int? x3 = 1;
-        x3.StubIsNullOrDefault().ShouldBeFalse();
+        x3.IsNullOrDefault().ShouldBeFalse();
     }
 }
