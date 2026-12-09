@@ -8,7 +8,7 @@ Every milestone must leave the solution building and the tests green. When a por
 
 ## Rules
 
-1. Put stub interfaces and minimal fakes for the missing dependency in `test/Smartstore.Test.Common` (namespace `Smartstore.Test.Common`). The stub compiles against the current code base and carries a short XML comment naming the legacy type it replaces.
+1. Put stub interfaces and minimal fakes for the missing dependency in `test/Smartstore.Test.Common/Stubs` (namespace `Smartstore.Test.Common.Stubs`; consumers add the matching `using`). The stub compiles against the current code base and carries a short XML comment naming the legacy type it replaces.
 2. Keep the legacy test, ported to NUnit 4 and the Smartstore namespaces, in the matching `test/Smartstore.*Tests` project and mark it with the milestone that restores the real dependency:
 
    ```csharp
