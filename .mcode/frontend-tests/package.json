@@ -1,0 +1,1 @@
+{ "name": "smartstore-fe-tests", "private": true, "devDependencies": { "@playwright/test": "^1.58.2" } }
