@@ -1,0 +1,14 @@
+[
+  "test_target_group_evaluator_task.py::TestApplyRulesIdempotency::test_04_apply_rules_rerun_without_changes_is_idempotent",
+  "test_target_group_evaluator_task.py::TestApplyRulesIdempotency::test_05_apply_rules_rerun_reflects_data_changes",
+  "test_target_group_evaluator_task.py::TestApplyRulesNegative::test_07_apply_rules_requires_authentication",
+  "test_target_group_evaluator_task.py::TestApplyRulesNegative::test_08_apply_rules_nonexistent_role_returns_404",
+  "test_target_group_evaluator_task.py::TestApplyRulesSingleRole::test_02_apply_rules_role_b_creates_correct_mappings",
+  "test_target_group_evaluator_task.py::TestApplyRulesSingleRole::test_03_apply_rules_role_a_matches_and_role_b_untouched",
+  "test_target_group_evaluator_task.py::TestFullUnscopedRun::test_06_full_task_run_reevaluates_all_roles_in_one_pass",
+  "test_target_group_evaluator_task.py::TestSetup::test_01_fixture_setup_is_clean",
+  "test_web_foundation.py::test_install_page_served",
+  "test_web_foundation.py::test_install_static_asset_or_wizard_post_validation",
+  "test_web_foundation.py::test_root_redirects_to_install",
+  "test_web_foundation.py::test_unknown_path_not_500"
+]

@@ -1,0 +1,10 @@
+{
+  "test_target_group_evaluator_task.py::TestSetup::test_01_fixture_setup_is_clean": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesSingleRole::test_02_apply_rules_role_b_creates_correct_mappings": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesSingleRole::test_03_apply_rules_role_a_matches_and_role_b_untouched": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesIdempotency::test_04_apply_rules_rerun_without_changes_is_idempotent": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesIdempotency::test_05_apply_rules_rerun_reflects_data_changes": true,
+  "test_target_group_evaluator_task.py::TestFullUnscopedRun::test_06_full_task_run_reevaluates_all_roles_in_one_pass": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesNegative::test_07_apply_rules_requires_authentication": true,
+  "test_target_group_evaluator_task.py::TestApplyRulesNegative::test_08_apply_rules_nonexistent_role_returns_404": true
+}
