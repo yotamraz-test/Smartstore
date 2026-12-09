@@ -9,7 +9,7 @@ This page is the authoritative, project-level list of what exists in the legacy 
 Related pages:
 
 * [Gap analysis: test projects](gap-analysis-tests.md) (per test file and class)
-* [License compatibility](license-compatibility.md): Smartstore `LICENSE` is AGPLv3, SmartStoreNET is GPLv3; the combination is permitted (the combined work is AGPLv3)
+* [License compatibility](license-compatibility.md): Smartstore `LICENSE` is AGPLv3, SmartStoreNET is GPLv3; the combination is permitted (the AGPLv3 part stays AGPLv3, the GPLv3 part stays GPLv3)
 * [Test stubbing convention](test-stubbing-convention.md)
 * [Build and test lifecycle](build-lifecycle.md)
 

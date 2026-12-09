@@ -19,7 +19,7 @@ Note: the milestone brief assumed that Smartstore is GPLv3. The license file in 
 
 ## Conclusion
 
-* GPLv3 code may be combined with AGPLv3 code. Section 13 of GPLv3 and section 13 of AGPLv3 explicitly permit linking or combining works under the two licenses; the combined work is covered by the AGPLv3 (the network-use clause applies to the combination).
+* GPLv3 code may be combined with AGPLv3 code. Section 13 of GPLv3 and section 13 of AGPLv3 explicitly permit linking or combining works under the two licenses; the AGPLv3-covered part stays under AGPLv3 (its network-use clause applies to the combination), while the GPLv3 part remains under GPLv3 and is not relicensed by being copied.
 * Copying SmartStoreNET sources and tests into Smartstore is therefore allowed. Copied files must keep their original copyright notices and the project license must remain AGPLv3.
 * The direction is one-way: Smartstore code must not be copied back into SmartStoreNET without relicensing considerations (AGPLv3 to GPLv3 is not permitted).
 * Third-party code in either repository keeps its own license (see the `CREDITS.txt` file and the `lib/` folder of SmartStoreNET). Do not copy anything from `SmartStoreNET/lib` or third-party content without checking its license first.

@@ -2,6 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 const chromePath = process.env.CHROME_PATH; // optional: use a preinstalled Chrome
 
+const mcodeDir = process.env.MCODE_DIR || ".";
+
 export default defineConfig({
   testDir: ".",
   timeout: 30000,
@@ -20,6 +22,6 @@ export default defineConfig({
   },
   reporter: [
     ["list"],
-    ["json", { outputFile: `${process.env.MCODE_DIR}/fe_testing/playwright-results.json` }],
+    ["json", { outputFile: `${mcodeDir}/fe_testing/playwright-results.json` }],
   ],
 });
